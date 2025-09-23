@@ -13,7 +13,7 @@ services:
     # command: gunicorn myproject.wsgi:application --bind 0.0.0.0:8000
     environment:
       # ✅ เพิ่มตัวแปรนี้ เพื่อให้ Django สร้าง URL ของ static file ได้ถูกต้อง
-      #    เพื่อนคุณต้องนำตัวแปรนี้ไปใช้ในไฟล์ settings.py
+      #     เพื่อนคุณต้องนำตัวแปรนี้ไปใช้ในไฟล์ settings.py
       - APP_SUB_PATH=/s65114540475
     labels:
       # --- Traefik Labels สำหรับ Django App ---
@@ -21,13 +21,13 @@ services:
       - "traefik.docker.network=traefik-public"
       # --- สร้าง Router ---
       # ⚠️ เปลี่ยน sFRIENDID เป็นรหัสนักศึกษาของเพื่อน
-      - "traefik.http.routers.django-app-router.rule=PathPrefix(`/s65114540475`)"
+      - "traefik.http.routers.s65114540475-web-router.rule=PathPrefix(`/s65114540475`)"
       # --- สร้าง Middleware สำหรับตัด Prefix ---
-      - "traefik.http.middlewares.django-stripprefix.stripprefix.prefixes=/s65114540475"
+      - "traefik.http.middlewares.s65114540475-web-stripprefix.stripprefix.prefixes=/s65114540475"
       # --- บอกให้ Router ใช้ Middleware ---
-      - "traefik.http.routers.django-app-router.middlewares=django-stripprefix"
+      - "traefik.http.routers.s65114540475-web-router.middlewares=s65114540475-web-stripprefix"
       # --- บอก Port ภายในของ Django ---
-      - "traefik.http.services.django-app-service.loadbalancer.server.port=8000" # <-- Django มักจะรันที่ port 8000
+      - "traefik.http.services.s65114540475-web-service.loadbalancer.server.port=8000" # <-- Django มักจะรันที่ port 8000
 
   postgres:
     image: postgres:15
@@ -47,20 +47,20 @@ services:
       - appnet
 
   adminer:
-      image: adminer
-      restart: unless-stopped
-      networks:
-        - appnet
-        - traefik-public
-      labels:
-        # --- Traefik Labels สำหรับ Adminer ---
-        - "traefik.enable=true"
-        - "traefik.docker.network=traefik-public"
-        # --- Router สำหรับ Adminer เท่านั้น ---
-        - "traefik.http.routers.django-adminer-router.rule=PathPrefix(`/s65114540475/adminer`)"
-        - "traefik.http.middlewares.django-adminer-stripprefix.stripprefix.prefixes=/s65114540475/adminer"
-        - "traefik.http.routers.django-adminer-router.middlewares=django-adminer-stripprefix"
-        - "traefik.http.services.django-adminer-service.loadbalancer.server.port=8080"
+    image: adminer
+    restart: unless-stopped
+    networks:
+      - appnet
+      - traefik-public
+    labels:
+      # --- Traefik Labels สำหรับ Adminer ---
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-public"
+      # --- Router สำหรับ Adminer เท่านั้น ---
+      - "traefik.http.routers.s65114540475-adminer-router.rule=PathPrefix(`/s65114540475/adminer`)"
+      - "traefik.http.middlewares.s65114540475-adminer-stripprefix.stripprefix.prefixes=/s65114540475/adminer"
+      - "traefik.http.routers.s65114540475-adminer-router.middlewares=s65114540475-adminer-stripprefix"
+      - "traefik.http.services.s65114540475-adminer-service.loadbalancer.server.port=8080"
 
 volumes:
   postgres_data:
