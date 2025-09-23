@@ -123,8 +123,8 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # 4. (สำคัญ) เปลี่ยน STATIC_URL และ MEDIA_URL กลับเป็นแบบพื้นฐาน
 #    เพราะ FORCE_SCRIPT_NAME จะจัดการเติม Prefix ให้เอง
-STATIC_URL = "s65114540462/static/"
-MEDIA_URL = "s65114540462/media/"
+STATIC_URL = "s65114540475/static/"
+MEDIA_URL = "s65114540475/media/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 _static = BASE_DIR / "static"

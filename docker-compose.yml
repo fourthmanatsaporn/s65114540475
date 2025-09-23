@@ -14,16 +14,16 @@ services:
     environment:
       # ✅ เพิ่มตัวแปรนี้ เพื่อให้ Django สร้าง URL ของ static file ได้ถูกต้อง
       #    เพื่อนคุณต้องนำตัวแปรนี้ไปใช้ในไฟล์ settings.py
-      - APP_SUB_PATH=/s65114540462
+      - APP_SUB_PATH=/s65114540475
     labels:
       # --- Traefik Labels สำหรับ Django App ---
       - "traefik.enable=true"
       - "traefik.docker.network=traefik-public"
       # --- สร้าง Router ---
       # ⚠️ เปลี่ยน sFRIENDID เป็นรหัสนักศึกษาของเพื่อน
-      - "traefik.http.routers.django-app-router.rule=PathPrefix(`/s65114540462`)"
+      - "traefik.http.routers.django-app-router.rule=PathPrefix(`/s65114540475`)"
       # --- สร้าง Middleware สำหรับตัด Prefix ---
-      - "traefik.http.middlewares.django-stripprefix.stripprefix.prefixes=/s65114540462"
+      - "traefik.http.middlewares.django-stripprefix.stripprefix.prefixes=/s65114540475"
       # --- บอกให้ Router ใช้ Middleware ---
       - "traefik.http.routers.django-app-router.middlewares=django-stripprefix"
       # --- บอก Port ภายในของ Django ---
@@ -57,8 +57,8 @@ services:
         - "traefik.enable=true"
         - "traefik.docker.network=traefik-public"
         # --- Router สำหรับ Adminer เท่านั้น ---
-        - "traefik.http.routers.django-adminer-router.rule=PathPrefix(`/s65114540462/adminer`)"
-        - "traefik.http.middlewares.django-adminer-stripprefix.stripprefix.prefixes=/s65114540462/adminer"
+        - "traefik.http.routers.django-adminer-router.rule=PathPrefix(`/s65114540475/adminer`)"
+        - "traefik.http.middlewares.django-adminer-stripprefix.stripprefix.prefixes=/s65114540475/adminer"
         - "traefik.http.routers.django-adminer-router.middlewares=django-adminer-stripprefix"
         - "traefik.http.services.django-adminer-service.loadbalancer.server.port=8080"
 
