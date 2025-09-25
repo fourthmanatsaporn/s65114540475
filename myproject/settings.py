@@ -125,14 +125,14 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # ---------- Static / Media ----------
 # Static files (CSS, JavaScript, Images) - (Whitenoise)
-STATIC_URL = "s65114540462/static/"
+STATIC_URL = "s65114540475/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 _static = BASE_DIR / "static"
 STATICFILES_DIRS = [_static] if _static.exists() else []
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # Media files (User uploaded files) - (Cloudinary)
-MEDIA_URL = "s65114540462/media/"  # ยังคงไว้ แต่ Cloudinary จะสร้าง URL ของตัวเอง
+MEDIA_URL = "s65114540475/media/"  # ยังคงไว้ แต่ Cloudinary จะสร้าง URL ของตัวเอง
 # MEDIA_ROOT ไม่จำเป็นต้องใช้เมื่อเก็บไฟล์บน Cloudinary
 # MEDIA_ROOT = BASE_DIR / "media"
 
